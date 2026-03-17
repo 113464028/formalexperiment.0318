@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EWAN | 能量覺醒 - 品牌活動網站</title>
+    <style>
+        :root {
+            --primary: #F5C400; /* 電光黃 */
+            --bg: #0B0B0F;      /* 深邃黑 */
+            --surface: #1A1A1F; /* 區塊深灰 */
+            --white: #FFFFFF;
+            --font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --shadow: 4px 4px 0px #000;
+            --glitch-shadow: -3px -3px 0px #F5C400, 3px 3px 0px #000;
+            --accent-red: #FF0000; /* 亮紅色 */
+        }
+
+        /* 基礎樣式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--white);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 背景裝飾：斜紋 */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                linear-gradient(45deg, rgba(245, 196, 0, 0.03) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(245, 196, 0, 0.03) 25%, transparent 25%);
+            background-size: 60px 60px;
+            z-index: -1;
+        }
+
+        /* 容器與區塊控制 */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: none;
+        }
+
+        .container.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 品牌 Logo 容器 */
+        .logo-wrapper {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 10px 0;
+            filter: drop-shadow(0 0 20px rgba(245, 196, 0, 0.6));
+        }
+
+        .brand-logo-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .hero-tagline {
+            background: var(--primary);
+            color: var(--bg);
+            display: inline-block;
+            padding: 4px 16px;
+            font-weight: 800;
+            transform: skew(-15deg);
+            margin-top: -15px;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 40px 0 20px 0;
+            position: relative;
+        }
+
+        /* 卡片設計 */
+        .card {
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            padding: 25px;
+            margin-bottom: 25px;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 92%, 95% 100%, 0 100%);
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+        }
+
+        /* 互動次數標籤樣式 */
+        .interaction-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--bg);
+            background: var(--primary);
+            padding: 2px 12px;
+            transform: skew(-10deg);
+            letter-spacing: 1px;
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        /* 內容文字樣式 */
+        .card p {
+            margin-top: 15px;
+        }
+        .card p:first-of-type {
+            margin-top: 0;
+        }
+
+        .step-item {
+            margin-bottom: 20px;
+        }
+
+        .step-title {
+            display: block;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .step-desc {
+            display: block;
+            font-size: 0.95rem;
+            color: #DDD;
+            padding-left: 1.5rem;
+        }
+
+        /* 按鈕設計 */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin-bottom: 15px;
+            background: var(--primary);
+            color: var(--bg);
+            text-decoration: none;
+            text-align: center;
+            font-weight: 900;
+            text-transform: uppercase;
+            border: 3px solid #000;
+            box-shadow: var(--shadow);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: visible;
+        }
+
+        .btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0px #000;
+            filter: brightness(1.1);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px #000;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+
+        .scene-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 20px 0;
+            color: #DDD;
+            white-space: pre-wrap;
+        }
+
+        .divider {
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--primary),
+                var(--primary) 15px,
+                transparent 15px,
+                transparent 30px
+            );
+            margin: 30px 0;
+        }
+
+        /* 懸浮視窗 (Modal) 樣式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-card {
+            background: var(--surface);
+            border: 3px solid var(--primary);
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 10px 10px 0px #000;
+            position: relative;
+            animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .modal-card p {
+            margin-bottom: 20px;
+            font-size: 1rem;
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        .modal-card .btn {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 主頁 -->
+    <section id="home" class="container active">
+        <header class="hero-section">
+            <div class="logo-wrapper">
+                <img id="ewanLogo" src="https://drive.google.com/thumbnail?id=1mW6lxw4I-rjJF-EYUhqYWsnsT1Iotd-N&sz=w1000" alt="EWAN Logo" class="brand-logo-img">
+            </div>
+            <p class="hero-tagline">ENERGY AWAKENING</p>
+            <div class="divider"></div>
+        </header>
+
+        <article class="card">
+            <h2>品牌任務</h2>
+            <p>EWAN 是一個專為年輕族群打造的機能飲料品牌，主打在高負荷的日常生活情境中，提供即時的能量補充。當專注被拉長、節奏加快、狀態逐漸消耗時，EWAN 以瞬間覺醒的能量意象，陪你撐過每一個關鍵時刻。</p>
+            <p>接下來，你將透過一系列擴增實境互動體驗，在不同故事中逐步認識 EWAN。請依照畫面指示，依序完成以下體驗。</p>
+            
+            <div style="margin-top: 25px;">
+                <div style="display: flex; align-items: flex-start; margin-bottom: 12px;">
+                    <span style="color: var(--primary); margin-right: 12px;">⚡️</span>即時能量補充意象
+                </div>
+                <div style="display: flex; align-items: flex-start; margin-bottom: 12px;">
+                    <span style="color: var(--primary); margin-right: 12px;">⚡️</span>情境化 AR 濾鏡互動
+                </div>
+                <div style="display: flex; align-items: flex-start; margin-bottom: 12px;">
+                    <span style="color: var(--primary); margin-right: 12px;">⚡️</span>多重生活狀態體驗
+                </div>
+            </div>
+        </article>
+
+        <a href="javascript:void(0)" onclick="showPage('disclaimer')" class="btn" style="margin: 30px 0; font-size: 1.3rem; letter-spacing: 2px;">GET STARTED!</a>
+    </section>
+
+    <!-- 體驗須知子頁面 -->
+    <section id="disclaimer" class="container">
+        <article class="card">
+            <h2>體驗須知</h2>
+            <p style="margin-bottom: 25px;">歡迎來到 EWAN 能量覺醒互動空間。請參考以下步驟進行體驗：</p>
+            
+            <div class="step-item">
+                <span class="step-title">⚡️ Step 1｜閱讀故事情境</span>
+                <span class="step-desc">每個頁面皆包含一段故事內容，請先閱讀情境說明。</span>
+            </div>
+
+            <div class="step-item">
+                <span class="step-title">⚡️ Step 2｜開啟 AR 互動</span>
+                <span class="step-desc">點擊 「⚡️開啟 AR 互動」，依指示完成 AR 體驗。</span>
+            </div>
+
+            <div class="step-item">
+                <span class="step-title">⚡️ Step 3｜返回網站繼續體驗</span>
+                <span class="step-desc">完成互動後，返回 EWAN 網站並點擊 「✨NEXT STORY」 前往下一個情境。</span>
+            </div>
+
+            <div class="step-item">
+                <span class="step-title">⚡️ Step 4｜填寫問卷</span>
+                <span class="step-desc">完成指定數量之故事情境體驗後，可點擊 「⚠️前往填寫問卷」 進入問卷填答。</span>
+            </div>
+
+            <div class="step-item" style="margin-bottom: 0;">
+                <span class="step-title">⚡️ Step 5｜完成體驗</span>
+                <span class="step-desc">完成問卷填答後，即代表已完成本次研究體驗。</span>
+            </div>
+        </article>
+
+        <a href="javascript:void(0)" onclick="loadScene(1)" class="btn">我已了解，開始體驗</a>
+    </section>
+
+    <!-- 詳情頁 -->
+    <section id="scene-detail" class="container">
+        <div style="text-align: right; margin-bottom: 8px;">
+            <div id="interactionCounter" class="interaction-badge">第 1 次互動</div>
+        </div>
+        
+        <div class="card">
+            <h2 id="sceneTitle">載入中...</h2>
+            <div class="scene-content" id="sceneBody">準備進入能量覺醒狀態...</div>
+        </div>
+
+        <a href="javascript:void(0)" id="snapLink" class="btn" style="background: #FFFC00; color: #000; border: 3px solid #000;">⚡ 開啟 AR 互動</a>
+        
+        <a href="javascript:void(0)" id="nextSceneBtn" class="btn btn-outline">✨NEXT STORY →</a>
+
+        <!-- 此按鈕預設隱藏，僅在最後一次互動顯示 -->
+        <a href="https://forms.gle/DT2EnWdkVHirh6Kx9" id="skipToSurveyBtn" target="_blank" class="btn btn-outline" style="display: none;">⚠️ 前往填寫問卷</a>
+    </section>
+
+    <!-- 互動提示懸浮視窗 -->
+    <div id="hintModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3>小提示 💡</h3>
+            <p id="modalHintText">等等可以試著張開你的嘴巴，觸發小驚喜！</p>
+            <div style="border-top: 1px solid rgba(245, 196, 0, 0.3); margin-bottom: 15px; padding-top: 15px;">
+                <h3 style="font-size: 1.1rem;">提醒 📢</h3>
+                <p>完成 AR 互動後，記得返回 EWAN 網站，點擊 NEXT STORY 繼續體驗！</p>
+            </div>
+            <button onclick="confirmModal()" class="btn">我知道了！</button>
+        </div>
+    </div>
+
+    <script>
+        const config = {
+            surveyUrl: "https://forms.gle/DT2EnWdkVHirh6Kx9",
+            maxInteractions: 5,
+            scenes: [
+                { 
+                    id: 1, 
+                    text: "鬧鐘第三次響起，手機的來電提醒一通接著一通。你半夢半醒地睜開眼，卻發現時間彷彿倒回六年前的學生時代。灰濛濛的清晨，熟悉的早起節奏再次啟動，趕課、準備報告、面對一天接著一天的挑戰，疲憊卻充滿衝勁。\n\n這樣的清晨時刻，EWAN 為你重新注入動能，陪你迎接嶄新的一天。", 
+                    snap: "https://lens.snap.com/experience/c8bb57eb-f7a7-423f-bc0a-cc154b0700d0",
+                    hint: "等等可以試著張開你的嘴巴，觸發小驚喜！"
+                },
+                { 
+                    id: 2, 
+                    text: "正當你走在熟悉的上學路上，揉了揉眼睛、打了個哈欠，眼前的場景卻忽然變成在辦公室裡，取而代之的是忙碌的工作日常。明明才剛開完會，下一秒又得處理主管回信、修改簡報，沒喘口氣，就要立刻進入另一個專案，注意力變得越來越難集中，也沒有喘息的時間。\n\n這時，EWAN 陪你一起撐過這段忙碌節奏，讓思緒重新聚焦，完成眼前的進度。", 
+                    snap: "https://lens.snap.com/experience/156bb514-fbdb-4ef7-9ba1-1c4ad7285fc9",
+                    hint: "等等可以試著點擊螢幕，觸發小驚喜！"
+                },
+                { 
+                    id: 3, 
+                    text: "一天的工作終於告一段落，你決定到健身房動一動，讓身體換個節奏。跑步機開始轉動，步伐慢慢加快，但腦袋裡仍殘留著剛才的會議內容與待辦事項。疲勞還沒完全散去，情緒也還停留在忙碌之中。你試著透過運動把這些壓力釋放出去，找回屬於自己的節奏。\n\n沒關係，喘個氣，休息一下，讓EWAN陪你補充能量，重新找回屬於自己的生活節奏。", 
+                    snap: "https://lens.snap.com/experience/ceb61419-0983-4f08-bf2c-917fbda5adc5",
+                    hint: "等等可以試著秀出你的手，觸發小驚喜！"
+                }
+            ]
+        };
+
+        let storyQueue = [];
+        let currentTargetUrl = "";
+        let currentHint = "";
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function generateNextRound() {
+            let nextRound = [0, 1, 2];
+            shuffleArray(nextRound);
+            if (storyQueue.length > 0) {
+                const lastOfCurrent = storyQueue[storyQueue.length - 1];
+                if (nextRound[0] === lastOfCurrent) {
+                    [nextRound[0], nextRound[nextRound.length - 1]] = [nextRound[nextRound.length - 1], nextRound[0]];
+                }
+            }
+            return nextRound;
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.container').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function loadScene(totalCount) {
+            if (totalCount > config.maxInteractions) {
+                window.open(config.surveyUrl, '_blank');
+                return;
+            }
+
+            while (storyQueue.length < totalCount) {
+                if (storyQueue.length === 0) {
+                    storyQueue = [0, 1, 2];
+                } else {
+                    storyQueue = storyQueue.concat(generateNextRound());
+                }
+            }
+
+            const sceneIndex = storyQueue[totalCount - 1];
+            const scene = config.scenes[sceneIndex];
+            
+            if (!scene) return;
+
+            currentTargetUrl = scene.snap;
+            currentHint = scene.hint;
+
+            document.getElementById('sceneTitle').innerText = `STORY ${scene.id}`;
+            document.getElementById('sceneBody').innerText = scene.text;
+            document.getElementById('interactionCounter').innerText = `第 ${totalCount} / ${config.maxInteractions} 次互動`;
+
+            document.getElementById('snapLink').onclick = handleSnapClick;
+
+            const nextBtn = document.getElementById('nextSceneBtn');
+            const skipBtn = document.getElementById('skipToSurveyBtn');
+
+            skipBtn.href = config.surveyUrl;
+
+            // 判斷是否為最後一次互動
+            if (totalCount >= config.maxInteractions) {
+                nextBtn.style.display = 'none'; // 隱藏下一步按鈕
+                skipBtn.style.display = 'block'; // 顯示問卷按鈕
+                skipBtn.innerText = "✨完成體驗，前往填寫問卷";
+            } else {
+                nextBtn.style.display = 'block';
+                nextBtn.onclick = () => loadScene(totalCount + 1);
+                skipBtn.style.display = 'none'; // 前四次隱藏問卷按鈕
+            }
+            
+            showPage('scene-detail');
+        }
+
+        function handleSnapClick() {
+            document.getElementById('modalHintText').innerText = currentHint;
+            document.getElementById('hintModal').style.display = 'flex';
+        }
+
+        function confirmModal() {
+            document.getElementById('hintModal').style.display = 'none';
+            window.open(currentTargetUrl, '_blank');
+        }
+
+        window.onpopstate = () => showPage('home');
+    </script>
+</body>
+</html>
